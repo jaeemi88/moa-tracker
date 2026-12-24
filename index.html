@@ -124,7 +124,7 @@
   .pl-more{font-size:12px;font-weight:700;color:#3D4500;white-space:nowrap}
   .pl-bars{display:grid;gap:5px;margin:0 0 12px}.pl-bars div{display:grid;grid-template-columns:34px 1fr 30px;gap:8px;align-items:center;font-size:12px}
   .pl-bars i{display:block;height:9px;border-radius:9px;background:#F3F4F6;overflow:hidden}.pl-bars i em{display:block;height:100%;background:#C0D904}
-  .pl-voice{display:block}.pl-voice .st{color:#F5A524;font-size:13px;letter-spacing:1px}.pl-voice p{margin:4px 0;font-size:14px;line-height:1.6}
+  .pl-voice{display:block}.pl-voice .st{color:#647300;font-size:15px;letter-spacing:1px}.pl-voice p{margin:4px 0;font-size:14px;line-height:1.6}
   .pl-tag.w{background:#FDF3E1;color:#9A5B00}.pl-tag.x{background:#FDECEC;color:#B4232A}
   @media (max-width:600px){.pl-kpi{grid-template-columns:repeat(2,1fr)}.pl-kpi button{padding:12px}.pl-kpi b{font-size:22px}.pl-exp{grid-template-columns:1fr 1fr}.list-item .pl-tags{justify-content:flex-start}}
   /* 합격 후 체크인 (2026-10-18) */
@@ -1042,7 +1042,7 @@ function drawProgramBoard(){
     const cnt = [5,4,3,2,1].map(n => all.filter(i => Math.round(+i.satisfaction) === n).length);
     const said = all.filter(i => String(i.comment || '').trim()).sort((a,b) => (b.submittedAt || b.r.date || '').localeCompare(a.submittedAt || a.r.date || ''));
     main = all.length ? `<div class="pl-bars">${cnt.map((c,i) => `<div><span>${5-i}점</span><i><em style="width:${all.length ? Math.round(c / all.length * 100) : 0}%"></em></i><span>${c}명</span></div>`).join('')}</div>
-      ${said.length ? said.slice(0, PL.vmax).map(i => `<div class="list-item pl-voice" data-pid="${escapeHtml(i.r.id)}"><span class="st">${''.repeat(Math.round(+i.satisfaction))}${''.repeat(5 - Math.round(+i.satisfaction))}</span>
+      ${said.length ? said.slice(0, PL.vmax).map(i => `<div class="list-item pl-voice" data-pid="${escapeHtml(i.r.id)}"><span class="st">${'★'.repeat(Math.round(+i.satisfaction))}${'☆'.repeat(5 - Math.round(+i.satisfaction))}</span>
         <p>${escapeHtml(String(i.comment).trim())}</p><div class="li-sub">${escapeHtml(plIsPersonal(i.r) ? '개인 수강생' : i.r.orgName)} · ${escapeHtml((i.r.programName || '').replace(/\s*\(자동집계\)/, ''))} · ${escapeHtml(moaDate((i.submittedAt || '').slice(0,10) || i.r.date) || '')}</div></div>`).join('')
         + (said.length > PL.vmax ? `<button type="button" class="btn btn-outline" id="pl-vmore" style="width:100%">소감 더 보기 (${said.length - PL.vmax}개 남음)</button>` : '')
         : '<p class="lead">별점만 남기고 소감은 아직 없어요.</p>'}`
