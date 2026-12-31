@@ -1192,7 +1192,7 @@ async function renderProgramDetail(id){
     <select id="f-renewalIntent">
       ${['있음','미정','없음'].map(s=>`<option ${record.renewalIntent===s?'selected':''}>${s}</option>`).join('')}
     </select>
-    <label style="display:flex;align-items:center;gap:8px;margin-top:14px"><input type="checkbox" id="f-selfEval" style="width:auto" ${record.selfEval?'checked':''}>교육 전후 자기평가 넣기 <span style="font-weight:400;color:#6B7280">(캠프용 · 첫날 QR이 하나 더 생겨요)</span></label>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:14px"><input type="checkbox" id="f-selfEval" style="width:auto;flex-shrink:0" ${record.selfEval?'checked':''}><span>교육 전후 자기평가 넣기 <span style="font-weight:400;color:#6B7280">(캠프용 · 첫날 QR이 하나 더 생겨요)</span></span></label>
     <label>담당자 후기 / 특이사항</label><textarea id="f-feedbackNotes" rows="2">${escapeHtml(record.feedbackNotes)}</textarea>
     <label>제안서용 메모</label><textarea id="f-proposalNotes" rows="2">${escapeHtml(record.proposalNotes)}</textarea>
 
